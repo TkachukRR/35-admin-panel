@@ -4,6 +4,8 @@
 
 A small Angular 16 admin panel for managing users: a users table with skeleton loading, and a side form to create, edit and delete users. State is kept in Angular **signals**; the backend is mocked by an in-memory service with artificial network delays.
 
+**Live demo:** https://tkachukrr.github.io/35-admin-panel/
+
 ## Features
 
 - **Users table** with Username, First name, Last name, Email and Type columns. Click a row to open the user in the edit form.
