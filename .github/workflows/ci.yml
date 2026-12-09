@@ -21,7 +21,7 @@ jobs:
           cache: npm
 
       # zone.js ^0.14 in package.json conflicts with the peer range of @angular/core 16 (~0.13)
-      - run: npm ci --legacy-peer-deps
+      - run: npm ci
 
       - name: Build
         run: npx ng build
