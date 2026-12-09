@@ -1,0 +1,70 @@
+import { fakeAsync, tick } from '@angular/core/testing';
+import { StorageService } from './storage.service';
+import { UserResponse } from '../interfaces/user-response';
+import { UserType } from '../enums/user-type';
+
+describe('StorageService', () => {
+  let storage: StorageService;
+
+  const newUser: UserResponse = {
+    username: 'jdoe12345',
+    first_name: 'John',
+    last_name: 'Doe',
+    email: 'john@mail.com',
+    user_type: UserType.Driver,
+    password: 'Qwerty1!',
+  };
+
+  const getAll = (): UserResponse[] => {
+    let users: UserResponse[] = [];
+    storage.getAll().subscribe(result => (users = result));
+    tick(2000);
+    return users;
+  };
+
+  beforeEach(() => {
+    storage = new StorageService();
+  });
+
+  it('getAll emits the seeded users after a 2 s delay', fakeAsync(() => {
+    let users: UserResponse[] | undefined;
+    storage.getAll().subscribe(result => (users = result));
+
+    tick(1999);
+    expect(users).toBeUndefined();
+    tick(1);
+    expect(users!.length).toBe(12);
+  }));
+
+  it('getUser returns the user by username and throws for an unknown one', fakeAsync(() => {
+    let user: UserResponse | undefined;
+    storage.getUser('mperry1994').subscribe(result => (user = result));
+    tick(1000);
+
+    expect(user!.user_type).toBe(UserType.Driver);
+    expect(() => storage.getUser('nobody')).toThrowError('User nobody not found');
+  }));
+
+  it('createUser prepends a new user and rejects a duplicate username', fakeAsync(() => {
+    storage.createUser(newUser).subscribe();
+    tick(1000);
+
+    const users = getAll();
+    expect(users.length).toBe(13);
+    expect(users[0]).toEqual(newUser);
+    expect(() => storage.createUser(newUser)).toThrowError('User name jdoe12345 exist');
+  }));
+
+  it('updateUser replaces the stored user and deleteUser removes it', fakeAsync(() => {
+    let updated: UserResponse | undefined;
+    storage.updateUser('mperry1992', { ...newUser, username: 'mperry1992' }).subscribe(result => (updated = result));
+    tick(1000);
+    expect(updated!.first_name).toBe('John');
+
+    let deleted: UserResponse | undefined;
+    storage.deleteUser('mperry1992').subscribe(result => (deleted = result));
+    tick(1000);
+    expect(deleted!.first_name).toBe('John');
+    expect(getAll().some(user => user.username === 'mperry1992')).toBeFalse();
+  }));
+});
