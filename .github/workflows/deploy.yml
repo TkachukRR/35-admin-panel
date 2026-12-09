@@ -27,7 +27,7 @@ jobs:
 
       - run: npm ci
 
-      - run: npx ng build --output-path dist --base-href /35-admin-panel/
+      - run: npx ng build --output-path dist --base-href /admin-panel/
 
       - name: Serve index.html for deep links
         run: cp dist/index.html dist/404.html
