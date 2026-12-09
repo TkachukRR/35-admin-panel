@@ -6,6 +6,7 @@ import { UsersService } from "../services/users.service";
 import { toObservable } from "@angular/core/rxjs-interop";
 import { User } from "../interfaces/user";
 import { MainPageComponent } from "../main-page/main-page.component";
+import { passwordsMatchValidator } from "../validators/passwords-match.validator";
 
 @Component({
   selector: 'app-edit-create-form',
@@ -43,7 +44,7 @@ export class EditCreateFormComponent{
     type: ['', Validators.required],
     password: ['', [Validators.required, Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]+$/)]],
     repeatPassword: ['', Validators.required]
-  })
+  }, { validators: passwordsMatchValidator() })
 
   selectedUser$ = toObservable((this.userSelected)).subscribe(
     (user: User) => {
@@ -58,6 +59,8 @@ export class EditCreateFormComponent{
   )
 
   public onSubmit(){
+    if (this.userForm.invalid) return;
+
     switch (this.formState()){
       case FormState.create:
         this.onCreate();

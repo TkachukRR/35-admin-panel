@@ -1,27 +1,55 @@
-# 46TestAdminPanel
+# Admin Panel: User Management
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.2.
+![Admin panel preview](docs/preview.png)
 
-## Development server
+A small Angular 16 admin panel for managing users: a users table with skeleton loading, and a side form to create, edit and delete users. State is kept in Angular **signals**; the backend is mocked by an in-memory service with artificial network delays.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Features
 
-## Code scaffolding
+- **Users table** with Username, First name, Last name, Email and Type columns. Click a row to open the user in the edit form.
+- **Skeleton loading.** 10 placeholder rows are shown until the list arrives (the mock API answers after 2 s).
+- **Create / edit / delete** in one reactive form (`FormBuilder`), with the title switching between "Create new user" and the selected user's name.
+- **Validation:**
+  - username: required, at least 8 characters, Latin letters and digits only;
+  - first and last name: required, Latin letters or Cyrillic а–я only;
+  - email: required, valid email;
+  - user type: Administrator or Driver;
+  - password: required, at least one uppercase letter, one lowercase letter, one digit and one special character (`@#$!%*?&`);
+  - repeat password: required and must match the password (form-level `passwordsMatchValidator`; Save and Create stay disabled until it matches).
+- **Notifications.** Success / error messages that hide automatically after 3 s.
+- **Signals-based state** in `UsersService` (`signal`, `computed`, `toObservable` from `@angular/core/rxjs-interop`), with RxJS `switchMap` to load the selected user.
+- **Mock API** (`StorageService`): in-memory CRUD that returns RxJS observables with `delay()` to imitate HTTP latency.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Tech stack
 
-## Build
+| Library | Version |
+|---|---|
+| Angular (NgModules, Router, Reactive Forms, Signals) | 16.2 |
+| TypeScript | 4.9 |
+| RxJS | 7.8 |
+| SCSS | |
+| Karma + Jasmine (unit tests) | 6.4 / 5.1 |
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Getting started
 
-## Running unit tests
+```bash
+npm install --legacy-peer-deps   # zone.js ^0.14 is outside Angular 16's peer range (~0.13)
+npm start        # ng serve, then open http://localhost:4200/
+npm run build    # production build into dist/
+npm test         # unit tests (Karma)
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Project structure
 
-## Running end-to-end tests
-
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+```
+src/app/
+├── main-page/            # page layout: "Create User" button, list, form panel, messages
+├── user-list/            # users table with skeleton rows
+├── edit-create-form/     # create / edit / delete form with validation
+├── validators/           # passwordsMatchValidator (+ unit tests)
+├── services/
+│   ├── users.service.ts    # signals-based state and CRUD actions
+│   └── storage.service.ts  # in-memory mock API with delays
+├── interfaces/           # User, UserResponse, Message
+└── enums/                # FormState, MessageType, UserType
+```
