@@ -55,3 +55,7 @@ src/app/
 ├── interfaces/           # User, UserResponse, Message
 └── enums/                # FormState, MessageType, UserType
 ```
+
+## License
+
+[MIT](LICENSE)
