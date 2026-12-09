@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "46-test-admin-panel": {
+    "admin-panel": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -17,7 +17,7 @@
         "build": {
           "builder": "@angular-devkit/build-angular:browser",
           "options": {
-            "outputPath": "dist/46-test-admin-panel",
+            "outputPath": "dist/admin-panel",
             "index": "src/index.html",
             "main": "src/main.ts",
             "polyfills": [
@@ -65,10 +65,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "46-test-admin-panel:build:production"
+              "browserTarget": "admin-panel:build:production"
             },
             "development": {
-              "browserTarget": "46-test-admin-panel:build:development"
+              "browserTarget": "admin-panel:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -76,7 +76,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "46-test-admin-panel:build"
+            "browserTarget": "admin-panel:build"
           }
         },
         "test": {
