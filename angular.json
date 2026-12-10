@@ -65,10 +65,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "admin-panel:build:production"
+              "buildTarget": "admin-panel:build:production"
             },
             "development": {
-              "browserTarget": "admin-panel:build:development"
+              "buildTarget": "admin-panel:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -76,7 +76,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "admin-panel:build"
+            "buildTarget": "admin-panel:build"
           }
         },
         "test": {

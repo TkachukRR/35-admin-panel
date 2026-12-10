@@ -57,7 +57,7 @@
         <span *ngIf="userForm.get('password')?.getError('pattern')?.['requiredPattern']?.includes('(?=.*[A-Z])')">one uppercase letter </span>
         <span *ngIf="userForm.get('password')?.getError('pattern')?.['requiredPattern']?.includes('(?=.*[a-z])')">one lower letter </span>
         <span *ngIf="userForm.get('password')?.getError('pattern')?.['requiredPattern']?.includes('(?=.*\\d)')">one number </span>
-        <span *ngIf="userForm.get('password')?.getError('pattern')?.['requiredPattern']?.includes('(?=.*[@#$!%*?&])')">one symbol @#$!%*?& </span>
+        <span *ngIf="userForm.get('password')?.getError('pattern')?.['requiredPattern']?.includes('(?=.*[@#$!%*?&])')">one symbol &#64;#$!%*?& </span>
       </div>
     </div>
 
