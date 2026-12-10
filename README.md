@@ -13,7 +13,7 @@ A small Angular 16 admin panel for managing users: a users table with skeleton l
 - **Create / edit / delete** in one reactive form (`FormBuilder`), with the title switching between "Create new user" and the selected user's name.
 - **Validation:**
   - username: required, at least 8 characters, Latin letters and digits only;
-  - first and last name: required, Latin letters or Cyrillic а–я only;
+  - first and last name: required, Latin or Cyrillic letters only (including Ukrainian і, ї, є, ґ);
   - email: required, valid email;
   - user type: Administrator or Driver;
   - password: required, at least one uppercase letter, one lowercase letter, one digit and one special character (`@#$!%*?&`);

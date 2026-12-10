@@ -6,13 +6,14 @@ import {
 } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { User } from '../interfaces/user';
+import { NgClass, UpperCasePipe, TitleCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-user-list',
-  standalone: false,
+  imports: [NgClass, UpperCasePipe, TitleCasePipe],
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class UserListComponent {
   private quantitySkeletonElements = 10;

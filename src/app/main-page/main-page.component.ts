@@ -7,13 +7,16 @@ import {
 import { UsersService } from '../services/users.service';
 import { User } from '../interfaces/user';
 import { MessageType } from '../enums/message-type';
+import { UserListComponent } from '../user-list/user-list.component';
+import { EditCreateFormComponent } from '../edit-create-form/edit-create-form.component';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-main-page',
-  standalone: false,
+  imports: [UserListComponent, EditCreateFormComponent, NgClass],
   templateUrl: './main-page.component.html',
   styleUrls: ['./main-page.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MainPageComponent {
   public _userService = inject(UsersService);
