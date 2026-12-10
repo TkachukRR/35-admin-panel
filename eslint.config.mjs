@@ -1,6 +1,4 @@
 // ESLint flat config, adapted from TkachukRR/project-template.
-// prefer-standalone, prefer-on-push and prefer-inject stay off until the
-// NgModule and zone.js code is migrated (follow-up PR).
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import angularPlugin from '@angular-eslint/eslint-plugin';
@@ -31,9 +29,9 @@ const angularRules = {
   '@angular-eslint/no-output-on-prefix': 'error',
   '@angular-eslint/no-output-rename': 'error',
   '@angular-eslint/no-outputs-metadata-property': 'error',
-  '@angular-eslint/prefer-inject': 'off',
-  '@angular-eslint/prefer-on-push-component-change-detection': 'off',
-  '@angular-eslint/prefer-standalone': 'off',
+  '@angular-eslint/prefer-inject': 'error',
+  '@angular-eslint/prefer-on-push-component-change-detection': 'error',
+  '@angular-eslint/prefer-standalone': 'error',
   '@angular-eslint/relative-url-prefix': 'error',
   '@angular-eslint/sort-keys-in-type-decorator': 'error',
   '@angular-eslint/use-component-view-encapsulation': 'error',
