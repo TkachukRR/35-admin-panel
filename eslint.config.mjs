@@ -55,7 +55,14 @@ const templateRules = {
 
 export default tseslint.config(
   {
-    ignores: ['.angular/**', 'coverage/**', 'dist/**', 'node_modules/**', '**/*.d.ts'],
+    ignores: [
+      '.angular/**',
+      'coverage/**',
+      'dist/**',
+      'node_modules/**',
+      '**/*.d.ts',
+      '.pa11yci.cjs',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

@@ -33,6 +33,11 @@
         transition: var(--all-default);
       }
 
+      &:focus-visible {
+        outline: 2px solid var(--bg-btn-primary);
+        outline-offset: -2px;
+      }
+
       &:not(:last-child) {
         margin-bottom: 2px;
       }

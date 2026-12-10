@@ -172,37 +172,8 @@
           @if (userForm.get('password')?.getError('required')) {
             <span>required </span>
           }
-          @if (
-            userForm
-              .get('password')
-              ?.getError('pattern')
-              ?.['requiredPattern']?.includes('(?=.*[A-Z])')
-          ) {
-            <span>one uppercase letter </span>
-          }
-          @if (
-            userForm
-              .get('password')
-              ?.getError('pattern')
-              ?.['requiredPattern']?.includes('(?=.*[a-z])')
-          ) {
-            <span>one lower letter </span>
-          }
-          @if (
-            userForm
-              .get('password')
-              ?.getError('pattern')
-              ?.['requiredPattern']?.includes('(?=.*\\d)')
-          ) {
-            <span>one number </span>
-          }
-          @if (
-            userForm
-              .get('password')
-              ?.getError('pattern')
-              ?.['requiredPattern']?.includes('(?=.*[@#$!%*?&])')
-          ) {
-            <span>one symbol &#64;#$!%*?& </span>
+          @for (rule of missingPasswordRules(); track rule) {
+            <span>{{ rule }} </span>
           }
         </div>
       }

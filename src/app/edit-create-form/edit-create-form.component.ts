@@ -9,6 +9,15 @@ import { MainPageComponent } from '../main-page/main-page.component';
 import { passwordsMatchValidator } from '../validators/passwords-match.validator';
 import { NgClass } from '@angular/common';
 
+/** Password rules with the hint shown when a rule is not met. */
+export const PASSWORD_RULES: { test: RegExp; hint: string }[] = [
+  { test: /[A-Z]/, hint: 'one uppercase letter' },
+  { test: /[a-z]/, hint: 'one lower letter' },
+  { test: /\d/, hint: 'one number' },
+  { test: /[@#$!%*?&]/, hint: 'one symbol @#$!%*?&' },
+  { test: /^[A-Za-z\d@#$!%*?&]*$/, hint: 'only Latin letters, digits and @#$!%*?&' },
+];
+
 /** Latin and Cyrillic letters, including Ukrainian і, ї, є, ґ and Russian ё. */
 export const NAME_PATTERN = /^[a-zA-Zа-яА-ЯіїєґІЇЄҐёЁ]+$/;
 
@@ -75,6 +84,14 @@ export class EditCreateFormComponent {
     if (name === '') this.formState.set(FormState.create);
     else this.formState.set(FormState.edit);
   });
+
+  /** Hints for the password rules that the current value does not meet. */
+  public missingPasswordRules(): string[] {
+    const password: string = this.userForm.get('password')?.value ?? '';
+    if (!password) return [];
+
+    return PASSWORD_RULES.filter(rule => !rule.test.test(password)).map(rule => rule.hint);
+  }
 
   public onSubmit() {
     if (this.userForm.invalid) return;
