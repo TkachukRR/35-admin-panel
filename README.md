@@ -35,7 +35,7 @@ The app was written in 2023 for Angular 16. In December 2026 it was updated to A
 | Messages hid too early: the 3 s timer of an older message cleared a newer one. | One timer, restarted by every message. |
 | Ukrainian first and last names were rejected (the pattern had no і, ї, є, ґ). | The pattern accepts them; a unit test covers it. |
 | The password hint listed every rule even when most were met, and did not say which characters are allowed. | The form lists only the rules that are not met yet. |
-| Lighthouse accessibility 0.87: white on the blue button 3.33:1, grey table headers 2.45:1, white on the success message 2.36:1; no `main` landmark; the users table worked only with a mouse. | Darker colors that reach 4.5:1, a `main` landmark, rows that take focus and open with Enter or Space. Accessibility 1.00, SEO 0.90 → 1.00, pa11y WCAG 2.2 AA passes ([ADR 0003](docs/adr/0003-wcag-aa-contrast.md)). |
+| Lighthouse accessibility 0.87: white on the blue button 3.33:1, grey table headers 2.45:1, white on the success message 2.36:1 and on the Delete button 3.47:1; no `main` landmark, an unnamed close button; the users table worked only with a mouse. | Darker colors that reach 4.5:1, a `main` landmark, a named close button, rows that take focus and open with Enter or Space. Accessibility 1.00, SEO 0.90 → 1.00, pa11y WCAG 2.2 AA passes ([ADR 0003](docs/adr/0003-wcag-aa-contrast.md)). |
 | 10 tests, coverage only for the files the tests imported. | Vitest, 35 tests, coverage over every file in `src/app` (96.6% statements) with a 90% gate in CI. |
 
 ## Tech stack
