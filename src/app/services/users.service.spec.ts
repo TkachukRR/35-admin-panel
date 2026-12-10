@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { UsersService } from './users.service';
 import { UserType } from '../enums/user-type';
@@ -7,15 +7,20 @@ import { User } from '../interfaces/user';
 
 // Angular 16 runs effects (and so toObservable()) during a component's change detection.
 @Component({
-    template: '',
-    standalone: false
+  template: '',
+  changeDetection: ChangeDetectionStrategy.Eager,
+  standalone: false,
 })
 class EffectFlushHostComponent {}
 
 describe('UsersService', () => {
   let service: UsersService;
 
-  beforeEach(() => TestBed.configureTestingModule({ declarations: [EffectFlushHostComponent] }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      declarations: [EffectFlushHostComponent],
+    }),
+  );
 
   // The service starts loading in its constructor, so it is created inside each fakeAsync zone.
   const createService = () => (service = TestBed.inject(UsersService));
@@ -35,7 +40,10 @@ describe('UsersService', () => {
       password: 'asd%F1gf',
       type: UserType.Administrator,
     });
-    expect(service.message()).toEqual({ type: MessageType.success, info: 'All users loaded' });
+    expect(service.message()).toEqual({
+      type: MessageType.success,
+      info: 'All users loaded',
+    });
 
     tick(3000);
     expect(service.message()).toEqual({} as never);
@@ -75,7 +83,7 @@ describe('UsersService', () => {
 
     service.deleteUser(user);
     tick(1000);
-    expect(service.allUsers().some(u => u.nick === 'jdoe12345')).toBeFalse();
+    expect(service.allUsers().some((u) => u.nick === 'jdoe12345')).toBeFalse();
     expect(service.message().info).toBe('User deleted');
     tick(3000);
   }));
