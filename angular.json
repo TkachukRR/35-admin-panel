@@ -82,7 +82,14 @@
           "options": {
             "tsConfig": "tsconfig.spec.json",
             "reporters": ["default"],
-            "coverageReporters": ["html", "text-summary"],
+            "coverageReporters": ["text-summary", "html", "lcov"],
+            "coverageInclude": ["src/app/**/*.ts"],
+            "coverageThresholds": {
+              "statements": 90,
+              "branches": 85,
+              "functions": 90,
+              "lines": 90
+            },
             "buildTarget": ":build:testing",
             "runner": "vitest"
           }
