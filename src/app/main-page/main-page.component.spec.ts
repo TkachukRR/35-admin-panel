@@ -45,6 +45,23 @@ describe('MainPageComponent (users table + form)', () => {
     expect(el().querySelector('.message')).toBeNull();
   });
 
+  it('lets keyboard users focus a row and open it with Enter or Space', async () => {
+    expect(rows()[0].getAttribute('tabindex')).toBeNull();
+    await step(2000);
+    const [first, second] = rows() as HTMLElement[];
+    expect(first.getAttribute('tabindex')).toBe('0');
+
+    first.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+    fixture.detectChanges();
+    expect(first.classList).toContain('table__row--selected');
+
+    const space = new KeyboardEvent('keydown', { key: ' ', cancelable: true });
+    second.dispatchEvent(space);
+    fixture.detectChanges();
+    expect(space.defaultPrevented).toBe(true);
+    expect(second.classList).toContain('table__row--selected');
+  });
+
   it('opens a user in the form, highlights the row and saves an edit', async () => {
     await step(2000);
     (rows()[1] as HTMLElement).click();
