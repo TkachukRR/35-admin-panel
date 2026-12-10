@@ -17,5 +17,16 @@ module.exports = {
       args: ['--no-sandbox'],
     },
   },
-  urls: [`${base}/`],
+  urls: [
+    `${base}/`,
+    // The edit form with the Delete and Save buttons and a message.
+    {
+      url: `${base}/`,
+      actions: [
+        'wait for element tbody tr[tabindex] to be visible',
+        'click element tbody tr[tabindex]',
+        'wait for element legend to be visible',
+      ],
+    },
+  ],
 };
