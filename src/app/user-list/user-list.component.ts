@@ -9,10 +9,10 @@ import { User } from '../interfaces/user';
 
 @Component({
   selector: 'app-user-list',
+  standalone: false,
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class UserListComponent {
   private quantitySkeletonElements = 10;

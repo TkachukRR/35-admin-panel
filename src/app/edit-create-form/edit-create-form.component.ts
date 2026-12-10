@@ -16,10 +16,10 @@ import { passwordsMatchValidator } from '../validators/passwords-match.validator
 
 @Component({
   selector: 'app-edit-create-form',
+  standalone: false,
   templateUrl: './edit-create-form.component.html',
   styleUrls: ['./edit-create-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class EditCreateFormComponent {
   private _fb = inject(FormBuilder);

@@ -7,9 +7,9 @@ import { User } from '../interfaces/user';
 
 // Angular 16 runs effects (and so toObservable()) during a component's change detection.
 @Component({
-  template: '',
-  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
+  template: '',
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 class EffectFlushHostComponent {}
 

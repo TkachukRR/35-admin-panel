@@ -10,10 +10,10 @@ import { MessageType } from '../enums/message-type';
 
 @Component({
   selector: 'app-main-page',
+  standalone: false,
   templateUrl: './main-page.component.html',
   styleUrls: ['./main-page.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false,
+  changeDetection: ChangeDetectionStrategy.Eager
 })
 export class MainPageComponent {
   public _userService = inject(UsersService);

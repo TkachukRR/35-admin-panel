@@ -14,14 +14,14 @@ import { MainPageComponent } from './main-page/main-page.component';
 import { EditCreateFormComponent } from './edit-create-form/edit-create-form.component';
 
 @NgModule({
+  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule, FormsModule],
   declarations: [
     AppComponent,
     UserListComponent,
     MainPageComponent,
     EditCreateFormComponent,
   ],
-  bootstrap: [AppComponent],
-  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule, FormsModule],
   providers: [provideHttpClient(withXhr(), withInterceptorsFromDi())],
+  bootstrap: [AppComponent]
 })
 export class AppModule {}

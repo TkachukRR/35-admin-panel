@@ -57,7 +57,7 @@ export class UsersService{
       return this.convertToUser(user)
     }),
     tap( user => {
-      if (!!user.nick) {
+      if (user.nick) {
         this.loadingUserInfo.set(false);
         this.message.set({
           type: MessageType.success,
@@ -123,7 +123,7 @@ export class UsersService{
         });
         setTimeout(() => this.message.set({} as Message), this._messageExpTime)
       },
-      error => {
+      () => {
         this.message.set({
           type: MessageType.error,
           info: 'User not found'
