@@ -6,80 +6,80 @@
   box-shadow: var(--shadow-component);
   border-radius: 6px;
 
-  &__head{
+  &__head {
     color: var(--txt-secondary);
     position: sticky;
     top: 0;
   }
 
-  &__body{
+  &__body {
     display: block;
     overflow-y: auto;
     max-height: 578px;
     overflow-x: hidden;
   }
 
-  &__row{
+  &__row {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
     justify-items: start;
 
-    &--body{
+    &--body {
       background-color: var(--bg-users-item);
 
-      &:hover{
+      &:hover {
         cursor: pointer;
         background-color: var(--bg-users-item-hover);
         transition: var(--all-default);
       }
 
-      &:not(:last-child){
+      &:not(:last-child) {
         margin-bottom: 2px;
       }
     }
 
-    &--selected{
+    &--selected {
       background-color: var(--bg-users-item-hover);
     }
   }
 
-  &__item{
-    &--head{
+  &__item {
+    &--head {
       padding: 24px 5px 15px;
     }
 
-    &--head:last-child{
+    &--head:last-child {
       padding-right: 26px;
     }
 
-    &--head:first-child{
+    &--head:first-child {
       padding-left: 26px;
     }
 
-    &--body{
+    &--body {
       padding: 22px 5px 21px;
       width: 100%;
     }
 
-    &--body:last-child{
+    &--body:last-child {
       padding-right: 26px;
     }
 
-    &--body:first-child{
+    &--body:first-child {
       padding-left: 26px;
     }
 
-    &--text{
+    &--text {
       height: var(--size-S);
     }
   }
 }
 
-.skeleton{
+.skeleton {
   background: var(--txt-secondary);
   border-radius: 2px;
 
-  &:after{
+  &:after {
     height: var(--size-S);
   }
 }

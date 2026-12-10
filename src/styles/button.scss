@@ -1,4 +1,4 @@
-.btn{
+.btn {
   width: 120px;
   padding: 16px;
   border-radius: 6px;
@@ -10,7 +10,7 @@
 
   &:hover,
   &:active,
-  &:focus{
+  &:focus {
     outline: 4px solid var(--txt-accent);
   }
 }

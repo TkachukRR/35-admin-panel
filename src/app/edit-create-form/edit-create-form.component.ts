@@ -1,16 +1,5 @@
-import {
-  Component,
-  computed,
-  inject,
-  signal,
-  ChangeDetectionStrategy,
-} from '@angular/core';
-import {
-  FormBuilder,
-  FormGroup,
-  Validators,
-  ReactiveFormsModule,
-} from '@angular/forms';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { FormState } from '../enums/form-state';
 import { UserType } from '../enums/user-type';
 import { UsersService } from '../services/users.service';
@@ -28,7 +17,7 @@ export const NAME_PATTERN = /^[a-zA-Zа-яА-ЯіїєґІЇЄҐёЁ]+$/;
   imports: [ReactiveFormsModule, NgClass],
   templateUrl: './edit-create-form.component.html',
   styleUrls: ['./edit-create-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class EditCreateFormComponent {
   private _fb = inject(FormBuilder);
@@ -60,41 +49,29 @@ export class EditCreateFormComponent {
     {
       nick: [
         '',
-        [
-          Validators.required,
-          Validators.minLength(8),
-          Validators.pattern(/^[a-zA-Z0-9]+$/),
-        ],
+        [Validators.required, Validators.minLength(8), Validators.pattern(/^[a-zA-Z0-9]+$/)],
       ],
-      firstName: [
-        '',
-        [Validators.required, Validators.pattern(NAME_PATTERN)],
-      ],
-      lastName: [
-        '',
-        [Validators.required, Validators.pattern(NAME_PATTERN)],
-      ],
+      firstName: ['', [Validators.required, Validators.pattern(NAME_PATTERN)]],
+      lastName: ['', [Validators.required, Validators.pattern(NAME_PATTERN)]],
       email: ['', [Validators.required, Validators.email]],
       type: ['', Validators.required],
       password: [
         '',
         [
           Validators.required,
-          Validators.pattern(
-            /^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]+$/,
-          ),
+          Validators.pattern(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)(?=.*[@#$!%*?&])[A-Za-z\d@#$!%*?&]+$/),
         ],
       ],
       repeatPassword: ['', Validators.required],
     },
-    { validators: passwordsMatchValidator() },
+    { validators: passwordsMatchValidator() }
   );
 
   selectedUser$ = toObservable(this.userSelected).subscribe((user: User) => {
     this.userForm.patchValue({ ...user, repeatPassword: user.password });
   });
 
-  selectedName$ = toObservable(this.selectedName).subscribe((name) => {
+  selectedName$ = toObservable(this.selectedName).subscribe(name => {
     if (name === '') this.formState.set(FormState.create);
     else this.formState.set(FormState.edit);
   });

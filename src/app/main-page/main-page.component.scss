@@ -1,4 +1,4 @@
-.container{
+.container {
   min-height: 100vh;
   display: flex;
   flex-direction: row;
@@ -7,7 +7,7 @@
   padding: 140px 46px 20px;
 }
 
-.wrapper{
+.wrapper {
   position: relative;
   width: 100%;
   display: grid;
@@ -15,7 +15,7 @@
   grid-gap: 26px;
 }
 
-.users{
+.users {
   position: relative;
 }
 
@@ -35,7 +35,7 @@
   position: relative;
   padding: 26px;
 
-  &__btn--close{
+  &__btn--close {
     position: absolute;
     top: 26px;
     right: 26px;
@@ -44,7 +44,7 @@
   }
 }
 
-.message{
+.message {
   position: absolute;
   top: -73px;
   left: 0;
@@ -64,7 +64,7 @@
     background-color: var(--bg-msg-error);
     box-shadow: var(--shadow-msg-error);
   }
-  &--success{
+  &--success {
     float: right;
     background-color: var(--bg-msg-success);
     box-shadow: var(--shadow-msg-success);

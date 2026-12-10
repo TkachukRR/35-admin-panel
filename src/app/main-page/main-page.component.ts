@@ -1,9 +1,4 @@
-import {
-  Component,
-  inject,
-  signal,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { User } from '../interfaces/user';
 import { MessageType } from '../enums/message-type';
@@ -16,7 +11,7 @@ import { NgClass } from '@angular/common';
   imports: [UserListComponent, EditCreateFormComponent, NgClass],
   templateUrl: './main-page.component.html',
   styleUrls: ['./main-page.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MainPageComponent {
   public _userService = inject(UsersService);

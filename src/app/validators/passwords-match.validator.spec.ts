@@ -8,7 +8,7 @@ describe('passwordsMatchValidator', () => {
         password: new FormControl(password),
         repeatPassword: new FormControl(repeatPassword),
       },
-      { validators: passwordsMatchValidator() },
+      { validators: passwordsMatchValidator() }
     );
 
   it('passes when both passwords are equal', () => {
