@@ -1,9 +1,4 @@
-import {
-  Component,
-  inject,
-  Signal,
-  ChangeDetectionStrategy,
-} from '@angular/core';
+import { Component, inject, Signal, ChangeDetectionStrategy } from '@angular/core';
 import { UsersService } from '../services/users.service';
 import { User } from '../interfaces/user';
 import { NgClass, UpperCasePipe, TitleCasePipe } from '@angular/common';
@@ -13,22 +8,14 @@ import { NgClass, UpperCasePipe, TitleCasePipe } from '@angular/common';
   imports: [NgClass, UpperCasePipe, TitleCasePipe],
   templateUrl: './user-list.component.html',
   styleUrls: ['./user-list.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserListComponent {
   private quantitySkeletonElements = 10;
   private _userService = inject(UsersService);
 
-  public skeletonElements = new Array<User>(this.quantitySkeletonElements).fill(
-    {} as User,
-  );
-  public tableHeaders: string[] = [
-    'Username',
-    'First name',
-    'Last name',
-    'Email',
-    'Type',
-  ];
+  public skeletonElements = new Array<User>(this.quantitySkeletonElements).fill({} as User);
+  public tableHeaders: string[] = ['Username', 'First name', 'Last name', 'Email', 'Type'];
   public users: Signal<User[]> = this._userService.allUsers;
 
   public selectedUser = this._userService.selectedName;

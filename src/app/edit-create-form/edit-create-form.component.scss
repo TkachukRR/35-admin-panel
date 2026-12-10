@@ -1,39 +1,39 @@
-.form{
-  & *{
+.form {
+  & * {
   }
 
-  &__fieldset{
+  &__fieldset {
     margin: 2.5px 0 0;
     padding: 0;
     border: none;
     display: block;
   }
 
-  &__title{
+  &__title {
     font-size: var(--size-L);
     font-weight: var(--weight-L);
     margin-bottom: 26px;
   }
-  &__field{
+  &__field {
     margin-bottom: 16px;
   }
 
-  &__submit{
+  &__submit {
     background-color: var(--bg-btn-primary);
     display: block;
     margin: 0 auto;
   }
 
-  &__buttons{
+  &__buttons {
     display: flex;
     justify-content: space-between;
   }
 
-  &__delete{
+  &__delete {
     background-color: var(--bg-btn-secondary);
   }
 
-  &__save{
+  &__save {
     background-color: var(--bg-btn-primary);
   }
 }
@@ -43,36 +43,36 @@
   flex-direction: column;
   gap: 1px;
 
-  &__lable{
+  &__lable {
   }
 
   &__input,
-  &__select{
+  &__select {
     padding: 15px 16px;
     border-radius: 6px;
     border: none;
     background-color: var(--bg-form-input);
 
-    &--blur{
+    &--blur {
       filter: blur(2px);
     }
 
-    &--error{
+    &--error {
       outline: 1px solid var(--bg-msg-error);
       line-height: var(--height-S);
     }
 
-    &:focus{
+    &:focus {
       outline: 1px solid var(--txt-primary);
     }
   }
 
-  &__option{
+  &__option {
     display: block;
     height: 30px;
   }
 
-  &__error{
+  &__error {
     margin-top: 1px;
     color: var(--bg-msg-error);
   }

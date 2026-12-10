@@ -12,36 +12,26 @@
         required
         [ngClass]="{
           'field__input--error':
-            userForm.controls['nick'].touched &&
-            userForm.controls['nick'].errors,
+            userForm.controls['nick'].touched && userForm.controls['nick'].errors,
           'field__input--blur': loading(),
         }"
       />
-      @if (
-        userForm.controls["nick"].touched && userForm.controls["nick"].errors
-      ) {
+      @if (userForm.controls['nick'].touched && userForm.controls['nick'].errors) {
         <div class="field__error">
           Error:
-          @if (userForm.get("nick")?.getError("required")) {
+          @if (userForm.get('nick')?.getError('required')) {
             <span>required </span>
           }
-          @if (userForm.get("nick")?.getError("pattern")) {
+          @if (userForm.get('nick')?.getError('pattern')) {
             <span
               >only
-              {{
-                userForm
-                  .get("nick")
-                  ?.getError("pattern")
-                  ?.["requiredPattern"].slice(3, -4)
-              }}
+              {{ userForm.get('nick')?.getError('pattern')?.['requiredPattern'].slice(3, -4) }}
             </span>
           }
-          @if (userForm.get("nick")?.getError("minlength")) {
+          @if (userForm.get('nick')?.getError('minlength')) {
             <span
               >minlength
-              {{
-                userForm.get("nick")?.getError("minlength")?.["requiredLength"]
-              }}
+              {{ userForm.get('nick')?.getError('minlength')?.['requiredLength'] }}
             </span>
           }
         </div>
@@ -58,29 +48,20 @@
         required
         [ngClass]="{
           'field__input--error':
-            userForm.controls['firstName'].touched &&
-            userForm.controls['firstName'].errors,
+            userForm.controls['firstName'].touched && userForm.controls['firstName'].errors,
           'field__input--blur': loading(),
         }"
       />
-      @if (
-        userForm.controls["firstName"].touched &&
-        userForm.controls["firstName"].errors
-      ) {
+      @if (userForm.controls['firstName'].touched && userForm.controls['firstName'].errors) {
         <div class="field__error">
           Error:
-          @if (userForm.get("firstName")?.getError("required")) {
+          @if (userForm.get('firstName')?.getError('required')) {
             <span>required </span>
           }
-          @if (userForm.get("firstName")?.getError("pattern")) {
+          @if (userForm.get('firstName')?.getError('pattern')) {
             <span
               >only
-              {{
-                userForm
-                  .get("firstName")
-                  ?.getError("pattern")
-                  ?.["requiredPattern"].slice(3, -4)
-              }}
+              {{ userForm.get('firstName')?.getError('pattern')?.['requiredPattern'].slice(3, -4) }}
             </span>
           }
         </div>
@@ -97,29 +78,20 @@
         required
         [ngClass]="{
           'field__input--error':
-            userForm.controls['lastName'].touched &&
-            userForm.controls['lastName'].errors,
+            userForm.controls['lastName'].touched && userForm.controls['lastName'].errors,
           'field__input--blur': loading(),
         }"
       />
-      @if (
-        userForm.controls["lastName"].touched &&
-        userForm.controls["lastName"].errors
-      ) {
+      @if (userForm.controls['lastName'].touched && userForm.controls['lastName'].errors) {
         <div class="field__error">
           Error:
-          @if (userForm.get("lastName")?.getError("required")) {
+          @if (userForm.get('lastName')?.getError('required')) {
             <span>required </span>
           }
-          @if (userForm.get("lastName")?.getError("pattern")) {
+          @if (userForm.get('lastName')?.getError('pattern')) {
             <span
               >only
-              {{
-                userForm
-                  .get("lastName")
-                  ?.getError("pattern")
-                  ?.["requiredPattern"].slice(3, -4)
-              }}
+              {{ userForm.get('lastName')?.getError('pattern')?.['requiredPattern'].slice(3, -4) }}
             </span>
           }
         </div>
@@ -136,20 +108,17 @@
         required
         [ngClass]="{
           'field__input--error':
-            userForm.controls['email'].touched &&
-            userForm.controls['email'].errors,
+            userForm.controls['email'].touched && userForm.controls['email'].errors,
           'field__input--blur': loading(),
         }"
       />
-      @if (
-        userForm.controls["email"].touched && userForm.controls["email"].errors
-      ) {
+      @if (userForm.controls['email'].touched && userForm.controls['email'].errors) {
         <div class="field__error">
           Error:
-          @if (userForm.get("email")?.getError("required")) {
+          @if (userForm.get('email')?.getError('required')) {
             <span>required </span>
           }
-          @if (userForm.get("email")?.getError("email")) {
+          @if (userForm.get('email')?.getError('email')) {
             <span>isn't e-mail </span>
           }
         </div>
@@ -165,8 +134,7 @@
         required
         [ngClass]="{
           'field__select--error':
-            userForm.controls['type'].touched &&
-            userForm.controls['type'].errors,
+            userForm.controls['type'].touched && userForm.controls['type'].errors,
           'field__select--blur': loading(),
         }"
       >
@@ -174,12 +142,10 @@
           <option [value]="type" class="field__option">{{ type }}</option>
         }
       </select>
-      @if (
-        userForm.controls["type"].touched && userForm.controls["type"].errors
-      ) {
+      @if (userForm.controls['type'].touched && userForm.controls['type'].errors) {
         <div class="field__error">
           Error:
-          @if (userForm.get("type")?.getError("required")) {
+          @if (userForm.get('type')?.getError('required')) {
             <span>required </span>
           }
         </div>
@@ -196,49 +162,45 @@
         required
         [ngClass]="{
           'field__input--error':
-            userForm.controls['password'].touched &&
-            userForm.controls['password'].errors,
+            userForm.controls['password'].touched && userForm.controls['password'].errors,
           'field__input--blur': loading(),
         }"
       />
-      @if (
-        userForm.controls["password"].touched &&
-        userForm.controls["password"].errors
-      ) {
+      @if (userForm.controls['password'].touched && userForm.controls['password'].errors) {
         <div class="field__error">
           Error:
-          @if (userForm.get("password")?.getError("required")) {
+          @if (userForm.get('password')?.getError('required')) {
             <span>required </span>
           }
           @if (
             userForm
-              .get("password")
-              ?.getError("pattern")
-              ?.["requiredPattern"]?.includes("(?=.*[A-Z])")
+              .get('password')
+              ?.getError('pattern')
+              ?.['requiredPattern']?.includes('(?=.*[A-Z])')
           ) {
             <span>one uppercase letter </span>
           }
           @if (
             userForm
-              .get("password")
-              ?.getError("pattern")
-              ?.["requiredPattern"]?.includes("(?=.*[a-z])")
+              .get('password')
+              ?.getError('pattern')
+              ?.['requiredPattern']?.includes('(?=.*[a-z])')
           ) {
             <span>one lower letter </span>
           }
           @if (
             userForm
-              .get("password")
-              ?.getError("pattern")
-              ?.["requiredPattern"]?.includes("(?=.*\\d)")
+              .get('password')
+              ?.getError('pattern')
+              ?.['requiredPattern']?.includes('(?=.*\\d)')
           ) {
             <span>one number </span>
           }
           @if (
             userForm
-              .get("password")
-              ?.getError("pattern")
-              ?.["requiredPattern"]?.includes("(?=.*[@#$!%*?&])")
+              .get('password')
+              ?.getError('pattern')
+              ?.['requiredPattern']?.includes('(?=.*[@#$!%*?&])')
           ) {
             <span>one symbol &#64;#$!%*?& </span>
           }
@@ -258,42 +220,29 @@
           'field__input--error':
             userForm.controls['repeatPassword'].touched &&
             (userForm.controls['repeatPassword'].errors ||
-              userForm.controls['repeatPassword'].value !==
-                userForm.controls['password'].value),
+              userForm.controls['repeatPassword'].value !== userForm.controls['password'].value),
           'field__input--blur': loading(),
         }"
       />
       @if (
-        userForm.controls["repeatPassword"].touched &&
-        (userForm.controls["repeatPassword"].errors ||
-          userForm.controls["repeatPassword"].value !==
-            userForm.controls["password"].value)
+        userForm.controls['repeatPassword'].touched &&
+        (userForm.controls['repeatPassword'].errors ||
+          userForm.controls['repeatPassword'].value !== userForm.controls['password'].value)
       ) {
         <div class="field__error">
           Error:
-          @if (userForm.get("repeatPassword")?.getError("required")) {
+          @if (userForm.get('repeatPassword')?.getError('required')) {
             <span>required </span>
           }
-          @if (
-            userForm.controls["repeatPassword"].value !==
-            userForm.controls["password"].value
-          ) {
-            <span
-              >the entered password doesn't match the original password
-            </span>
+          @if (userForm.controls['repeatPassword'].value !== userForm.controls['password'].value) {
+            <span>the entered password doesn't match the original password </span>
           }
         </div>
       }
     </div>
 
     @if (formState() === FormState.create) {
-      <button
-        type="submit"
-        class="form__submit btn"
-        [disabled]="userForm.invalid"
-      >
-        Create
-      </button>
+      <button type="submit" class="form__submit btn" [disabled]="userForm.invalid">Create</button>
     } @else {
       <div class="form__buttons">
         <button
@@ -304,13 +253,7 @@
         >
           Delete
         </button>
-        <button
-          type="submit"
-          class="form__save btn"
-          [disabled]="userForm.invalid"
-        >
-          Save
-        </button>
+        <button type="submit" class="form__save btn" [disabled]="userForm.invalid">Save</button>
       </div>
     }
   </fieldset>

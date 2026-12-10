@@ -16,7 +16,7 @@ describe('StorageService', () => {
 
   const getAll = (): UserResponse[] => {
     let users: UserResponse[] = [];
-    storage.getAll().subscribe((result) => (users = result));
+    storage.getAll().subscribe(result => (users = result));
     vi.advanceTimersByTime(2000);
     return users;
   };
@@ -30,7 +30,7 @@ describe('StorageService', () => {
 
   it('getAll emits the seeded users after a 2 s delay', () => {
     let users: UserResponse[] | undefined;
-    storage.getAll().subscribe((result) => (users = result));
+    storage.getAll().subscribe(result => (users = result));
 
     vi.advanceTimersByTime(1999);
     expect(users).toBeUndefined();
@@ -40,7 +40,7 @@ describe('StorageService', () => {
 
   it('getUser returns the user by username and errors for an unknown one', () => {
     let user: UserResponse | undefined;
-    storage.getUser('mperry1994').subscribe((result) => (user = result));
+    storage.getUser('mperry1994').subscribe(result => (user = result));
     vi.advanceTimersByTime(1000);
 
     expect(user!.user_type).toBe(UserType.Driver);
@@ -65,14 +65,14 @@ describe('StorageService', () => {
     let updated: UserResponse | undefined;
     storage
       .updateUser('mperry1992', { ...newUser, username: 'mperry1992' })
-      .subscribe((result) => (updated = result));
+      .subscribe(result => (updated = result));
     vi.advanceTimersByTime(1000);
     expect(updated!.first_name).toBe('John');
 
     let deleted: UserResponse | undefined;
-    storage.deleteUser('mperry1992').subscribe((result) => (deleted = result));
+    storage.deleteUser('mperry1992').subscribe(result => (deleted = result));
     vi.advanceTimersByTime(1000);
     expect(deleted!.first_name).toBe('John');
-    expect(getAll().some((user) => user.username === 'mperry1992')).toBe(false);
+    expect(getAll().some(user => user.username === 'mperry1992')).toBe(false);
   });
 });

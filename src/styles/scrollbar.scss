@@ -1,10 +1,10 @@
-.scrollbar::-webkit-scrollbar{
+.scrollbar::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 
   &-track {
     border-radius: 10px;
-    background: rgba(0,0,0,0.1);
+    background: rgba(0, 0, 0, 0.1);
     border: 1px solid #ccc;
   }
   &-thumb {
@@ -15,7 +15,7 @@
   &-thumb:hover {
     background: #fff;
   }
-  &-thumb:active{
-    background: linear-gradient(left, #22ADD4, #1E98BA);
+  &-thumb:active {
+    background: linear-gradient(left, #22add4, #1e98ba);
   }
 }

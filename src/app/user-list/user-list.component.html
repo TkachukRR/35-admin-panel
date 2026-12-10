@@ -17,42 +17,27 @@
         (click)="onSelected(user.nick)"
       >
         <td class="table__item--body">
-          <div
-            class="table__item--text"
-            [ngClass]="{ skeleton: !users().length }"
-          >
+          <div class="table__item--text" [ngClass]="{ skeleton: !users().length }">
             {{ user.nick }}
           </div>
         </td>
         <td class="table__item--body">
-          <div
-            class="table__item--text"
-            [ngClass]="{ skeleton: !users().length }"
-          >
+          <div class="table__item--text" [ngClass]="{ skeleton: !users().length }">
             {{ user.firstName | titlecase }}
           </div>
         </td>
         <td class="table__item--body">
-          <div
-            class="table__item--text"
-            [ngClass]="{ skeleton: !users().length }"
-          >
+          <div class="table__item--text" [ngClass]="{ skeleton: !users().length }">
             {{ user.lastName | titlecase }}
           </div>
         </td>
         <td class="table__item--body">
-          <div
-            class="table__item--text"
-            [ngClass]="{ skeleton: !users().length }"
-          >
+          <div class="table__item--text" [ngClass]="{ skeleton: !users().length }">
             {{ user.email }}
           </div>
         </td>
         <td class="table__item--body">
-          <div
-            class="table__item--text"
-            [ngClass]="{ skeleton: !users().length }"
-          >
+          <div class="table__item--text" [ngClass]="{ skeleton: !users().length }">
             {{ user.type | titlecase }}
           </div>
         </td>

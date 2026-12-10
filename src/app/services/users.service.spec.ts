@@ -18,7 +18,7 @@ describe('UsersService', () => {
   beforeEach(() =>
     TestBed.configureTestingModule({
       imports: [EffectFlushHostComponent],
-    }),
+    })
   );
 
   afterEach(() => vi.useRealTimers());
@@ -87,7 +87,7 @@ describe('UsersService', () => {
 
     service.deleteUser(user.nick);
     vi.advanceTimersByTime(1000);
-    expect(service.allUsers().some((u) => u.nick === 'jdoe12345')).toBe(false);
+    expect(service.allUsers().some(u => u.nick === 'jdoe12345')).toBe(false);
     expect(service.message().info).toBe('User deleted');
     vi.advanceTimersByTime(3000);
   });
@@ -98,7 +98,10 @@ describe('UsersService', () => {
     const existing = service.allUsers()[0];
 
     service.createUser({ ...existing });
-    expect(service.message()).toEqual({ type: MessageType.error, info: `User name ${existing.nick} exist` });
+    expect(service.message()).toEqual({
+      type: MessageType.error,
+      info: `User name ${existing.nick} exist`,
+    });
     expect(service.allUsers().length).toBe(12);
 
     service.deleteUser('nobody');

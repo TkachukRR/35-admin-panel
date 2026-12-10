@@ -1,4 +1,4 @@
 export enum FormState {
   edit = 'edit',
-  create = 'create'
+  create = 'create',
 }

@@ -1,20 +1,13 @@
 <div class="container">
   <div class="wrapper">
     <div class="users">
-      <button type="button" class="users__button btn" (click)="onCreateUser()">
-        Create User
-      </button>
+      <button type="button" class="users__button btn" (click)="onCreateUser()">Create User</button>
       <app-user-list></app-user-list>
     </div>
     @if (formVisible() || selectedUserName()) {
       <div class="user-form">
         <button type="button" class="user-form__btn--close" (click)="onClose()">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-          >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
             <defs>
               <style>
                 .a {
@@ -38,11 +31,7 @@
     @if (message().info) {
       <div class="message">
         <div
-          [ngClass]="
-            message().type === MessageType.error
-              ? 'message--error'
-              : 'message--success'
-          "
+          [ngClass]="message().type === MessageType.error ? 'message--error' : 'message--success'"
         >
           {{ message().info }}
         </div>
