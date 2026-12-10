@@ -7,9 +7,8 @@ import { User } from '../interfaces/user';
 
 // Angular 16 runs effects (and so toObservable()) during a component's change detection.
 @Component({
-  standalone: false,
   template: '',
-  changeDetection: ChangeDetectionStrategy.Eager
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 class EffectFlushHostComponent {}
 
@@ -18,7 +17,7 @@ describe('UsersService', () => {
 
   beforeEach(() =>
     TestBed.configureTestingModule({
-      declarations: [EffectFlushHostComponent],
+      imports: [EffectFlushHostComponent],
     }),
   );
 
@@ -86,10 +85,46 @@ describe('UsersService', () => {
     expect(service.allUsers()[0]).toEqual(user);
     expect(service.allUsers().length).toBe(13);
 
-    service.deleteUser(user);
+    service.deleteUser(user.nick);
     vi.advanceTimersByTime(1000);
     expect(service.allUsers().some((u) => u.nick === 'jdoe12345')).toBe(false);
     expect(service.message().info).toBe('User deleted');
     vi.advanceTimersByTime(3000);
+  });
+
+  it('shows an error instead of throwing for a duplicate username or an unknown user', () => {
+    createService();
+    vi.advanceTimersByTime(2000);
+    const existing = service.allUsers()[0];
+
+    service.createUser({ ...existing });
+    expect(service.message()).toEqual({ type: MessageType.error, info: `User name ${existing.nick} exist` });
+    expect(service.allUsers().length).toBe(12);
+
+    service.deleteUser('nobody');
+    expect(service.message()).toEqual({ type: MessageType.error, info: 'User nobody not found' });
+  });
+
+  it('refuses to rename a user to a username that is taken', () => {
+    createService();
+    vi.advanceTimersByTime(2000);
+    const [first, second] = service.allUsers();
+
+    service.updateUser(first.nick, { ...first, nick: second.nick });
+    expect(service.message().type).toBe(MessageType.error);
+    expect(service.allUsers()[0].nick).toBe(first.nick);
+  });
+
+  it("a new message restarts the timer, so the previous message's timer does not hide it", () => {
+    createService();
+    vi.advanceTimersByTime(2000); // "All users loaded" at 2000, its timer fires at 5000
+    vi.advanceTimersByTime(1000);
+    service.deleteUser(service.allUsers()[0].nick);
+    vi.advanceTimersByTime(1000); // "User deleted" at 4000
+
+    vi.advanceTimersByTime(1100); // 5100: the first timer must not have hidden it
+    expect(service.message().info).toBe('User deleted');
+    vi.advanceTimersByTime(1900); // 7000: hidden 3 s after it appeared
+    expect(service.message()).toEqual({});
   });
 });

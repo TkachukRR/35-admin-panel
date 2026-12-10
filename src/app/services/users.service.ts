@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { toObservable } from "@angular/core/rxjs-interop";
 import { User } from "../interfaces/user";
 import { StorageService } from "./storage.service";
-import { map, of, pipe, switchMap, tap } from "rxjs";
+import { map, of, switchMap, tap } from "rxjs";
 import { UserResponse } from "../interfaces/user-response";
 import { Message } from "../interfaces/message";
 import { MessageType } from "../enums/message-type";
@@ -25,12 +25,8 @@ export class UsersService{
     map((users: UserResponse[]) => users.map( user => this.convertToUser(user))),
     tap(users => {
       this.allUsers.set(users)
-      this.message.set({
-        type: MessageType.success,
-        info: 'All users loaded'
-      });
-      setTimeout(() => this.message.set({} as Message), this._messageExpTime)
-      return
+      this.notify(MessageType.success, 'All users loaded');
+        return
     })
   ).subscribe()
 
@@ -38,15 +34,12 @@ export class UsersService{
     tap((selectedName) => {
       if (selectedName) {
         this.loadingUserInfo.set(true);
-        this.message.set({
-          type: MessageType.success,
-          info:'loading user info'
-        });
+        this.notify(MessageType.success, 'loading user info', false);
       }
     }),
     switchMap(selectedName => {
       if (!selectedName) {
-        this.message.set({} as Message);
+        this.clearMessage();
         return of({} as UserResponse);
       }
 
@@ -59,16 +52,31 @@ export class UsersService{
     tap( user => {
       if (user.nick) {
         this.loadingUserInfo.set(false);
-        this.message.set({
-          type: MessageType.success,
-          info: 'user info loaded'
-        });
-        setTimeout(() => this.message.set({} as Message), this._messageExpTime)
+        this.notify(MessageType.success, 'user info loaded');
         return
       }
-      this.message.set({} as Message)
+      this.clearMessage()
     })
   ).subscribe()
+
+  private _messageTimer?: ReturnType<typeof setTimeout>;
+
+  /**
+   * Shows a message; by default it hides after 3 s. Every new message cancels
+   * the previous timer, so an older message's timer cannot hide it early.
+   */
+  private notify(type: MessageType, info: string, autoHide = true) {
+    clearTimeout(this._messageTimer);
+    this.message.set({ type, info });
+    if (autoHide) {
+      this._messageTimer = setTimeout(() => this.message.set({} as Message), this._messageExpTime);
+    }
+  }
+
+  private clearMessage() {
+    clearTimeout(this._messageTimer);
+    this.message.set({} as Message);
+  }
 
   private convertToUser(userResp: UserResponse):User  {
     return {
@@ -93,56 +101,35 @@ export class UsersService{
 
   public updateUser(nick: string, user: User) {
     const userResp = this.convertToUserResponse(user)
-    this._store.updateUser(nick, userResp).subscribe(
-      pipe(updatedUser => {
-        const updatedUserIndex = this.allUsers().findIndex(user => user.nick === nick)
-        const newUsers = [...this.allUsers()]
-
-        newUsers[updatedUserIndex] = this.convertToUser(updatedUser)
-        this.allUsers.set(newUsers)
-        this.message.set({
-          type: MessageType.success,
-          info: 'User info updated'
-        });
-        setTimeout(() => this.message.set({} as Message), this._messageExpTime)
-        return
-      })
-    )
+    this._store.updateUser(nick, userResp).subscribe({
+      next: updatedUser => {
+        this.allUsers.set(this.allUsers().map(user => (user.nick === nick ? this.convertToUser(updatedUser) : user)))
+        this.notify(MessageType.success, 'User info updated');
+      },
+      error: (error: Error) => this.notify(MessageType.error, error.message, false),
+    })
   }
 
-  public deleteUser(user: User){
-    const userDel = this.convertToUserResponse(user)
-
-    this._store.deleteUser(userDel.username).subscribe(
-      deletedUser => {
-        const newUsers = this.allUsers().filter(user => user.nick !== deletedUser.username)
-        this.allUsers.set(newUsers)
-        this.message.set({
-          type: MessageType.success,
-          info: 'User deleted'
-        });
-        setTimeout(() => this.message.set({} as Message), this._messageExpTime)
+  /** Deletes by the stored username, not by the (possibly edited) form value. */
+  public deleteUser(nick: string){
+    this._store.deleteUser(nick).subscribe({
+      next: deletedUser => {
+        this.allUsers.set(this.allUsers().filter(user => user.nick !== deletedUser.username))
+        this.notify(MessageType.success, 'User deleted');
       },
-      () => {
-        this.message.set({
-          type: MessageType.error,
-          info: 'User not found'
-        });}
-    )}
+      error: (error: Error) => this.notify(MessageType.error, error.message, false),
+    })
+  }
 
   public createUser(user: User){
     const newUser = this.convertToUserResponse(user)
 
-    this._store.createUser(newUser).subscribe(
-      () => {
-        const newUsers = [user, ...this.allUsers()]
-        this.allUsers.set(newUsers)
-        this.message.set({
-          type: MessageType.success,
-          info: 'Created new user'
-        });
-        setTimeout(() => this.message.set({} as Message), this._messageExpTime)
-      }
-    )
+    this._store.createUser(newUser).subscribe({
+      next: created => {
+        this.allUsers.set([this.convertToUser(created), ...this.allUsers()])
+        this.notify(MessageType.success, 'Created new user');
+      },
+      error: (error: Error) => this.notify(MessageType.error, error.message, false),
+    })
   }
 }

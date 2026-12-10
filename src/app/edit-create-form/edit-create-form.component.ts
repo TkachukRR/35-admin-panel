@@ -5,7 +5,12 @@ import {
   signal,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import {
+  FormBuilder,
+  FormGroup,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { FormState } from '../enums/form-state';
 import { UserType } from '../enums/user-type';
 import { UsersService } from '../services/users.service';
@@ -13,13 +18,17 @@ import { toObservable } from '@angular/core/rxjs-interop';
 import { User } from '../interfaces/user';
 import { MainPageComponent } from '../main-page/main-page.component';
 import { passwordsMatchValidator } from '../validators/passwords-match.validator';
+import { NgClass } from '@angular/common';
+
+/** Latin and Cyrillic letters, including Ukrainian і, ї, є, ґ and Russian ё. */
+export const NAME_PATTERN = /^[a-zA-Zа-яА-ЯіїєґІЇЄҐёЁ]+$/;
 
 @Component({
   selector: 'app-edit-create-form',
-  standalone: false,
+  imports: [ReactiveFormsModule, NgClass],
   templateUrl: './edit-create-form.component.html',
   styleUrls: ['./edit-create-form.component.scss'],
-  changeDetection: ChangeDetectionStrategy.Eager
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class EditCreateFormComponent {
   private _fb = inject(FormBuilder);
@@ -59,11 +68,11 @@ export class EditCreateFormComponent {
       ],
       firstName: [
         '',
-        [Validators.required, Validators.pattern(/^[a-zA-Zа-яА-Я]+$/)],
+        [Validators.required, Validators.pattern(NAME_PATTERN)],
       ],
       lastName: [
         '',
-        [Validators.required, Validators.pattern(/^[a-zA-Zа-яА-Я]+$/)],
+        [Validators.required, Validators.pattern(NAME_PATTERN)],
       ],
       email: ['', [Validators.required, Validators.email]],
       type: ['', Validators.required],
@@ -110,7 +119,7 @@ export class EditCreateFormComponent {
   }
 
   public onDelete() {
-    this._us.deleteUser(this.userForm.value);
+    this._us.deleteUser(this.selectedName());
     this._mp.onClose();
   }
 

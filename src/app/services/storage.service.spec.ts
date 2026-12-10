@@ -38,15 +38,15 @@ describe('StorageService', () => {
     expect(users!.length).toBe(12);
   });
 
-  it('getUser returns the user by username and throws for an unknown one', () => {
+  it('getUser returns the user by username and errors for an unknown one', () => {
     let user: UserResponse | undefined;
     storage.getUser('mperry1994').subscribe((result) => (user = result));
     vi.advanceTimersByTime(1000);
 
     expect(user!.user_type).toBe(UserType.Driver);
-    expect(() => storage.getUser('nobody')).toThrowError(
-      'User nobody not found',
-    );
+    let error: Error | undefined;
+    storage.getUser('nobody').subscribe({ error: (e: Error) => (error = e) });
+    expect(error?.message).toBe('User nobody not found');
   });
 
   it('createUser prepends a new user and rejects a duplicate username', () => {
@@ -56,9 +56,9 @@ describe('StorageService', () => {
     const users = getAll();
     expect(users.length).toBe(13);
     expect(users[0]).toEqual(newUser);
-    expect(() => storage.createUser(newUser)).toThrowError(
-      'User name jdoe12345 exist',
-    );
+    let error: Error | undefined;
+    storage.createUser(newUser).subscribe({ error: (e: Error) => (error = e) });
+    expect(error?.message).toBe('User name jdoe12345 exist');
   });
 
   it('updateUser replaces the stored user and deleteUser removes it', () => {
