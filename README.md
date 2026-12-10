@@ -2,13 +2,13 @@
 
 ![Admin panel preview](docs/preview.png)
 
-A small Angular 16 admin panel for managing users: a users table with skeleton loading, and a side form to create, edit and delete users. State is kept in Angular **signals**; the backend is mocked by an in-memory service with artificial network delays.
+A small Angular 22 admin panel for managing users: a users table with skeleton loading, and a side form to create, edit and delete users. State is kept in Angular **signals** with zoneless change detection; the backend is mocked by an in-memory service with artificial network delays.
 
 **Live demo:** https://tkachukrr.github.io/admin-panel/
 
 ## Features
 
-- **Users table** with Username, First name, Last name, Email and Type columns. Click a row to open the user in the edit form.
+- **Users table** with Username, First name, Last name, Email and Type columns. Click a row, or focus it with Tab and press Enter or Space, to open the user in the edit form.
 - **Skeleton loading.** 10 placeholder rows are shown until the list arrives (the mock API answers after 2 s).
 - **Create / edit / delete** in one reactive form (`FormBuilder`), with the title switching between "Create new user" and the selected user's name.
 - **Validation:**
@@ -16,30 +16,61 @@ A small Angular 16 admin panel for managing users: a users table with skeleton l
   - first and last name: required, Latin or Cyrillic letters only (including Ukrainian і, ї, є, ґ);
   - email: required, valid email;
   - user type: Administrator or Driver;
-  - password: required, at least one uppercase letter, one lowercase letter, one digit and one special character (`@#$!%*?&`);
+  - password: required, at least one uppercase letter, one lowercase letter, one digit and one special character (`@#$!%*?&`), only Latin letters, digits and these characters; the form lists only the rules that are not met yet;
   - repeat password: required and must match the password (form-level `passwordsMatchValidator`; Save and Create stay disabled until it matches).
-- **Notifications.** Success / error messages that hide automatically after 3 s.
+- **Notifications.** Success / error messages that hide automatically after 3 s; a new message restarts the timer. Mock API errors (for example a taken username) are shown as error messages.
 - **Signals-based state** in `UsersService` (`signal`, `computed`, `toObservable` from `@angular/core/rxjs-interop`), with RxJS `switchMap` to load the selected user.
 - **Mock API** (`StorageService`): in-memory CRUD that returns RxJS observables with `delay()` to imitate HTTP latency.
+
+## Problems and solutions
+
+The app was written in 2023 for Angular 16. In December 2026 it was updated to Angular 22 one major version at a time, and these problems came up on the way:
+
+| Problem | Solution |
+|---|---|
+| `npm install` needed `--legacy-peer-deps` (zone.js ^0.14 outside Angular 16's range); Karma; no linter; 4 high npm audit findings in runtime packages. | Angular 22 with the application builder, Vitest and an ESLint flat config; plain `npm ci`, npm audit 0. |
+| On Angular 22 the initial bundle grew from 335 kB to 388 kB (87 → 101 kB transferred). | Standalone components, zoneless change detection and a lazy route; zone.js and the unused animations package removed: 242 kB raw, 68 kB transferred ([ADR 0001](docs/adr/0001-standalone-zoneless.md)). |
+| Deleting a user after editing the username threw `User ... not found` in the console and deleted nothing. | Delete uses the selected username, not the edited form value. |
+| Creating a user with a taken username (or renaming to one) threw in the console, with no message; renaming onto a taken name was silently allowed. | The mock API returns observable errors and the panel shows them as error messages ([ADR 0002](docs/adr/0002-mock-api-errors-and-messages.md)). |
+| Messages hid too early: the 3 s timer of an older message cleared a newer one. | One timer, restarted by every message. |
+| Ukrainian first and last names were rejected (the pattern had no і, ї, є, ґ). | The pattern accepts them; a unit test covers it. |
+| The password hint listed every rule even when most were met, and did not say which characters are allowed. | The form lists only the rules that are not met yet. |
+| Lighthouse accessibility 0.87: white on the blue button 3.33:1, grey table headers 2.45:1, white on the success message 2.36:1 and on the Delete button 3.47:1; no `main` landmark, an unnamed close button; the users table worked only with a mouse. | Darker colors that reach 4.5:1, a `main` landmark, a named close button, rows that take focus and open with Enter or Space. Accessibility 1.00, SEO 0.90 → 1.00, pa11y WCAG 2.2 AA passes ([ADR 0003](docs/adr/0003-wcag-aa-contrast.md)). |
+| 10 tests, coverage only for the files the tests imported. | Vitest, 35 tests, coverage over every file in `src/app` (96.6% statements) with a 90% gate in CI. |
 
 ## Tech stack
 
 | Library | Version |
 |---|---|
-| Angular (NgModules, Router, Reactive Forms, Signals) | 16.2 |
-| TypeScript | 4.9 |
-| RxJS | 7.8 |
+| [Angular](https://angular.dev) (standalone components, signals, zoneless, Router, Reactive Forms) | 22.3 |
+| [TypeScript](https://www.typescriptlang.org) | 6.0 |
+| [RxJS](https://rxjs.dev) | 7.8 |
 | SCSS | |
-| Karma + Jasmine (unit tests) | 6.4 / 5.1 |
+| [Vitest](https://vitest.dev) through `ng test` (jsdom) | 5.1 |
+| ESLint 10 (`angular-eslint` 22, flat config) + Prettier 3 | |
+| Lighthouse CI + pa11y-ci (WCAG 2.2 AA) | |
 
 ## Getting started
 
+Node version: see `.nvmrc` (24).
+
 ```bash
-npm install --legacy-peer-deps   # zone.js ^0.14 is outside Angular 16's peer range (~0.13)
-npm start        # ng serve, then open http://localhost:4200/
-npm run build    # production build into dist/
-npm test         # unit tests (Karma)
+npm ci
+npm start                        # ng serve, then open http://localhost:4200/
+npm run build                    # production build into dist/admin-panel/browser
+npm test -- --watch=false        # unit tests (Vitest)
+npm test -- --watch=false --coverage
+npm run lint                     # ESLint
+npm run format:check             # Prettier
+npm run audit:lighthouse         # Lighthouse CI on the production build
+npm run audit:a11y               # pa11y; serve the build on :8080 first
 ```
+
+## Quality checks in CI
+
+- **Checks** (`ci.yml`): gitleaks, Conventional Commits, ESLint, Prettier, Vitest with the coverage gate (90% statements, functions and lines, 85% branches), production build.
+- **Quality audits** (`quality.yml`): Lighthouse (3 runs; accessibility and best practices at least 0.9) and pa11y (WCAG 2.2 AA with axe and HTML_CodeSniffer) on the production build.
+- Dependabot, monthly and grouped. Kilo and Copilot can audit a PR read-only: `scripts/agents/agent-audit.sh <kilo|copilot> <pr|master>` ([AGENTS.md](AGENTS.md)).
 
 ## Project structure
 
@@ -49,12 +80,20 @@ src/app/
 ├── user-list/            # users table with skeleton rows
 ├── edit-create-form/     # create / edit / delete form with validation
 ├── validators/           # passwordsMatchValidator (+ unit tests)
+├── app.config.ts         # zoneless change detection, router
+├── app.routes.ts         # /users (lazy), '' redirects to /users
 ├── services/
 │   ├── users.service.ts    # signals-based state and CRUD actions
 │   └── storage.service.ts  # in-memory mock API with delays
 ├── interfaces/           # User, UserResponse, Message
 └── enums/                # FormState, MessageType, UserType
 ```
+
+## Architecture decisions
+
+- [0001 Standalone components and zoneless change detection](docs/adr/0001-standalone-zoneless.md)
+- [0002 Mock API errors as observable errors, one message timer](docs/adr/0002-mock-api-errors-and-messages.md)
+- [0003 Darker colors for WCAG AA contrast](docs/adr/0003-wcag-aa-contrast.md)
 
 ## License
 
