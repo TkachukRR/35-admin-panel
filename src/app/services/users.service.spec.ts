@@ -1,27 +1,40 @@
-import { Component } from '@angular/core';
-import { fakeAsync, TestBed, tick } from '@angular/core/testing';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { TestBed } from '@angular/core/testing';
 import { UsersService } from './users.service';
 import { UserType } from '../enums/user-type';
 import { MessageType } from '../enums/message-type';
 import { User } from '../interfaces/user';
 
 // Angular 16 runs effects (and so toObservable()) during a component's change detection.
-@Component({ template: '' })
+@Component({
+  standalone: false,
+  template: '',
+  changeDetection: ChangeDetectionStrategy.Eager
+})
 class EffectFlushHostComponent {}
 
 describe('UsersService', () => {
   let service: UsersService;
 
-  beforeEach(() => TestBed.configureTestingModule({ declarations: [EffectFlushHostComponent] }));
+  beforeEach(() =>
+    TestBed.configureTestingModule({
+      declarations: [EffectFlushHostComponent],
+    }),
+  );
 
-  // The service starts loading in its constructor, so it is created inside each fakeAsync zone.
-  const createService = () => (service = TestBed.inject(UsersService));
+  afterEach(() => vi.useRealTimers());
 
-  it('loads all users and maps API fields to the User model', fakeAsync(() => {
+  // The service starts loading in its constructor, so fake timers are installed first.
+  const createService = () => {
+    vi.useFakeTimers();
+    service = TestBed.inject(UsersService);
+  };
+
+  it('loads all users and maps API fields to the User model', () => {
     createService();
     expect(service.allUsers()).toEqual([]);
 
-    tick(2000);
+    vi.advanceTimersByTime(2000);
 
     expect(service.allUsers().length).toBe(12);
     expect(service.allUsers()[0]).toEqual({
@@ -32,30 +45,33 @@ describe('UsersService', () => {
       password: 'asd%F1gf',
       type: UserType.Administrator,
     });
-    expect(service.message()).toEqual({ type: MessageType.success, info: 'All users loaded' });
+    expect(service.message()).toEqual({
+      type: MessageType.success,
+      info: 'All users loaded',
+    });
 
-    tick(3000);
+    vi.advanceTimersByTime(3000);
     expect(service.message()).toEqual({} as never);
-  }));
+  });
 
-  it('loads the selected user when selectedName changes', fakeAsync(() => {
+  it('loads the selected user when selectedName changes', () => {
     createService();
-    tick(2000);
+    vi.advanceTimersByTime(2000);
     service.selectedName.set('mperry1994');
     TestBed.createComponent(EffectFlushHostComponent).detectChanges();
 
-    expect(service.loadingUserInfo()).toBeTrue();
-    tick(1000);
+    expect(service.loadingUserInfo()).toBe(true);
+    vi.advanceTimersByTime(1000);
 
-    expect(service.loadingUserInfo()).toBeFalse();
+    expect(service.loadingUserInfo()).toBe(false);
     expect(service.userSelected().nick).toBe('mperry1994');
     expect(service.userSelected().type).toBe(UserType.Driver);
-    tick(3000);
-  }));
+    vi.advanceTimersByTime(3000);
+  });
 
-  it('createUser and deleteUser update the allUsers signal', fakeAsync(() => {
+  it('createUser and deleteUser update the allUsers signal', () => {
     createService();
-    tick(2000);
+    vi.advanceTimersByTime(2000);
     const user: User = {
       nick: 'jdoe12345',
       firstName: 'John',
@@ -66,14 +82,14 @@ describe('UsersService', () => {
     };
 
     service.createUser(user);
-    tick(1000);
+    vi.advanceTimersByTime(1000);
     expect(service.allUsers()[0]).toEqual(user);
     expect(service.allUsers().length).toBe(13);
 
     service.deleteUser(user);
-    tick(1000);
-    expect(service.allUsers().some(u => u.nick === 'jdoe12345')).toBeFalse();
+    vi.advanceTimersByTime(1000);
+    expect(service.allUsers().some((u) => u.nick === 'jdoe12345')).toBe(false);
     expect(service.message().info).toBe('User deleted');
-    tick(3000);
-  }));
+    vi.advanceTimersByTime(3000);
+  });
 });

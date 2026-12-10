@@ -1,13 +1,13 @@
 /* You can add global styles to this file, and also import other style files */
-@import "styles/normalized";
-@import "styles/container";
-@import "styles/hidden";
-@import "styles/scrollbar";
-@import "styles/variables/colors";
-@import "styles/variables/font";
-@import "styles/variables/transition";
-@import "styles/button";
-@import "styles/skeleton";
+@use "styles/normalized";
+@use "styles/container";
+@use "styles/hidden";
+@use "styles/scrollbar";
+@use "styles/variables/colors";
+@use "styles/variables/font";
+@use "styles/variables/transition";
+@use "styles/button";
+@use "styles/skeleton";
 
 *{
   padding: 0;
