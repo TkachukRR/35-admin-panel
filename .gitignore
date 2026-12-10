@@ -46,3 +46,7 @@ Thumbs.db
 
 # Agent audit reports
 /.local
+
+# Audit output
+.lighthouseci/
+.local/
