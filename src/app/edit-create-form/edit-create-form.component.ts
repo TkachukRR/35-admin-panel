@@ -9,9 +9,10 @@ import { MainPageComponent } from "../main-page/main-page.component";
 import { passwordsMatchValidator } from "../validators/passwords-match.validator";
 
 @Component({
-  selector: 'app-edit-create-form',
-  templateUrl: './edit-create-form.component.html',
-  styleUrls: ['./edit-create-form.component.scss']
+    selector: 'app-edit-create-form',
+    templateUrl: './edit-create-form.component.html',
+    styleUrls: ['./edit-create-form.component.scss'],
+    standalone: false
 })
 export class EditCreateFormComponent{
   private _fb = inject(FormBuilder);

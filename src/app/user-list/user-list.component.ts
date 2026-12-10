@@ -3,9 +3,10 @@ import { UsersService } from "../services/users.service";
 import { User } from "../interfaces/user";
 
 @Component({
-  selector: 'app-user-list',
-  templateUrl: './user-list.component.html',
-  styleUrls: ['./user-list.component.scss']
+    selector: 'app-user-list',
+    templateUrl: './user-list.component.html',
+    styleUrls: ['./user-list.component.scss'],
+    standalone: false
 })
 export class UserListComponent {
   private quantitySkeletonElements = 10

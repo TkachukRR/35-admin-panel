@@ -6,7 +6,10 @@ import { MessageType } from '../enums/message-type';
 import { User } from '../interfaces/user';
 
 // Angular 16 runs effects (and so toObservable()) during a component's change detection.
-@Component({ template: '' })
+@Component({
+    template: '',
+    standalone: false
+})
 class EffectFlushHostComponent {}
 
 describe('UsersService', () => {
